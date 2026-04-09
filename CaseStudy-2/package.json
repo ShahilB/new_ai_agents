@@ -1,0 +1,13 @@
+{
+  "name": "banking-support-agent-case-study",
+  "version": "1.0.0",
+  "description": "AI customer support agent for banking with secure support workflows.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

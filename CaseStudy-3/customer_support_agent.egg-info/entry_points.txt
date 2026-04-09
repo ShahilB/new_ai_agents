@@ -1,0 +1,2 @@
+[console_scripts]
+support-agent-cli = customer_support_agent.app:main

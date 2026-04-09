@@ -1,0 +1,50 @@
+[
+  {
+    "id": "KB-AUTH-001",
+    "title": "Troubleshoot repeated enterprise login failures",
+    "product_area": "authentication",
+    "summary": "Use this playbook when users report login failures across the web app or SSO flow.",
+    "content": "If a user cannot log in, first confirm whether the issue affects one user, one tenant, or many users. Check for active incidents involving the authentication service or identity provider. For isolated failures, validate account status, recent password changes, MFA enrollment, and whether the browser session is carrying stale SSO cookies. Ask the user to retry in an incognito session, verify the correct identity provider, and confirm that system time is accurate for time-based one-time passwords. If five or more failed attempts are recorded, the account may be temporarily locked for fifteen minutes. Escalate immediately if multiple users in the same tenant report the same failure pattern.",
+    "tags": ["login", "sso", "mfa", "authentication", "lockout"]
+  },
+  {
+    "id": "KB-AUTH-002",
+    "title": "Resolve MFA code mismatches and time drift",
+    "product_area": "authentication",
+    "summary": "Guidance for authentication failures caused by multi-factor token drift or reset needs.",
+    "content": "When MFA codes are rejected, confirm whether the user recently changed devices, restored a backup, or moved across time zones. Time-based authenticators depend on device clock accuracy. Ask the user to sync device time automatically and generate a new code. If backup codes are available, use one to regain access and re-enroll MFA. If the user has no valid second factor and business access is blocked, escalate for identity verification and reset.",
+    "tags": ["mfa", "totp", "time drift", "reset", "authentication"]
+  },
+  {
+    "id": "KB-ACCESS-003",
+    "title": "Investigate role provisioning delays after admin changes",
+    "product_area": "access management",
+    "summary": "Use this article when a user has access errors after role or group membership updates.",
+    "content": "Role provisioning changes can take up to ten minutes to propagate through downstream authorization caches. Confirm when the change was made and whether the user signed out and back in after the update. If the delay is longer than fifteen minutes, inspect the provisioning queue and verify that the tenant sync job completed successfully. Collect tenant ID, affected role, and approximate change time before escalating.",
+    "tags": ["roles", "permissions", "provisioning", "authorization", "sync"]
+  },
+  {
+    "id": "KB-API-004",
+    "title": "Handle API 429 responses and client-side retries",
+    "product_area": "platform api",
+    "summary": "Best practices for customers hitting rate limits or burst controls.",
+    "content": "When customers receive 429 responses, inspect the response headers for retry timing and quota context. Confirm whether traffic increased suddenly because of batch jobs, recursive retries, or parallel workers. Recommend exponential backoff with jitter and enforce idempotency for retries. If the customer is on an enterprise tier and sustained legitimate volume exceeds current quotas, capture request rates and business impact and route to capacity review.",
+    "tags": ["api", "429", "rate limit", "retry", "quota"]
+  },
+  {
+    "id": "KB-BILLING-005",
+    "title": "Triage invoice discrepancies and unexpected billing charges",
+    "product_area": "billing",
+    "summary": "Steps for support teams handling billing mismatch complaints.",
+    "content": "Gather invoice number, billing period, suspected mismatch amount, and the feature or environment the customer believes was overbilled. Compare metered usage records with the invoice breakdown and check whether new subscriptions, add-ons, or annual true-ups were applied during the same cycle. If the discrepancy affects payment deadlines, mark the ticket as high priority and involve billing operations.",
+    "tags": ["billing", "invoice", "usage", "finance", "dispute"]
+  },
+  {
+    "id": "KB-NET-006",
+    "title": "Diagnose desktop app failures behind proxies or TLS inspection",
+    "product_area": "desktop connectivity",
+    "summary": "Troubleshooting for enterprise environments that intercept or block outbound traffic.",
+    "content": "If the desktop app fails to sign in or sync on corporate networks, confirm whether a proxy, VPN, or TLS inspection appliance is present. Compare behavior on a mobile hotspot to isolate network policy issues. Validate that required outbound domains are allow-listed and that certificate interception does not break the app's trust chain. Gather proxy details, error timestamps, and screenshot evidence before escalating to networking support.",
+    "tags": ["proxy", "tls", "desktop", "network", "connectivity"]
+  }
+]

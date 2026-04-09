@@ -1,0 +1,45 @@
+[
+  {
+    "id": "INC-24091",
+    "service": "authentication",
+    "status": "monitoring",
+    "severity": "high",
+    "started_at": "2026-04-09T07:20:00Z",
+    "updated_at": "2026-04-09T09:05:00Z",
+    "summary": "Elevated login failures for enterprise tenants using the primary SSO broker.",
+    "customer_impact": "A subset of enterprise customers may see repeated login prompts or failed sign-in attempts.",
+    "recommended_actions": [
+      "Retry in a fresh browser session",
+      "Confirm whether the tenant uses the impacted SSO broker",
+      "Escalate quickly if the user is business blocked"
+    ]
+  },
+  {
+    "id": "INC-24087",
+    "service": "access management",
+    "status": "resolved",
+    "severity": "medium",
+    "started_at": "2026-04-08T14:10:00Z",
+    "updated_at": "2026-04-08T16:40:00Z",
+    "summary": "Provisioning queue delays caused role updates to appear later than expected.",
+    "customer_impact": "Users may have experienced delayed access to newly granted roles for up to twenty minutes.",
+    "recommended_actions": [
+      "Ask the user to sign out and sign back in",
+      "Verify role propagation delay before escalating"
+    ]
+  },
+  {
+    "id": "INC-24090",
+    "service": "billing",
+    "status": "investigating",
+    "severity": "medium",
+    "started_at": "2026-04-09T05:30:00Z",
+    "updated_at": "2026-04-09T08:15:00Z",
+    "summary": "Intermittent latency in the billing portal is delaying invoice detail retrieval.",
+    "customer_impact": "Some customers may be unable to load detailed billing line items on the first attempt.",
+    "recommended_actions": [
+      "Retry after a short wait",
+      "Capture invoice identifiers and browser timestamps if the problem persists"
+    ]
+  }
+]
